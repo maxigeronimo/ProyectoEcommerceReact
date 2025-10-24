@@ -1,0 +1,163 @@
+/* === Variables globales === */
+:root {
+  --color-primary: #ff7f50;
+  --color-secondary: #ff9065;
+  --color-bg-light: #ffffff;
+  --color-bg-dark: #181818;
+  --color-text-light: #222;
+  --color-text-dark: #f4f4f4;
+  --radius: 10px;
+  --transition: 0.3s ease;
+}
+
+/* === General === */
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.layout.dark body,
+.layout.dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+/* === Header y Footer === */
+.layout-header,
+.layout-footer {
+  padding: 1rem;
+  transition: all var(--transition);
+}
+
+.layout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.layout-footer {
+  text-align: center;
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* === Botones === */
+/* .button {
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  color: #333;
+  font-weight: 600;
+  transition: all var(--transition);
+} */
+
+.button:hover {
+  transform: scale(1.05);
+
+}
+
+/* Agregar al carrito */
+.button-add {
+  background-color: var(--color-primary);
+}
+
+.button-add:hover {
+  background-color: var(--color-secondary);
+}
+
+/* Botón de modo oscuro */
+.button-theme,
+.button-darkmode {
+  background-color: #333;
+  color: #fff;
+}
+
+.layout.dark .button-theme {
+  background-color: #ffb266;
+  color: #222;
+}
+
+/* === Productos === */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: all var(--transition);
+}
+
+.layout.dark .product-card {
+  background-color: #262626;
+  color: var(--color-text-dark);
+  border-color: #444;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+.layout.dark .product-card p {
+  color: #ccc;
+}
+
+/* === Modo oscuro === */
+.layout.dark .layout-header,
+.layout.dark .layout-footer {
+  background-color: #222;
+}
+
+.layout.dark .button-add {
+  background-color: #ff8c42;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .layout-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .product-card {
+    padding: 0.8rem;
+  }
+}
+

@@ -1,0 +1,228 @@
+/* ==================== */
+/* VARIABLES PRINCIPALES */
+/* ==================== */
+:root {
+  --color-primary: #ff8c00;
+  --color-bg-light: #f9f9f9;
+  --color-bg-dark: #121212;
+  --color-text-light: #222;
+  --color-text-dark: #f9f9f9;
+  --transition: 0.3s ease;
+}
+
+/* === LAYOUT GENERAL === */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.layout.light {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+}
+
+.layout.dark {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+/* === HEADER === */
+.layout-header {
+  background: linear-gradient(90deg, var(--color-primary), #ffb347);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.logo a {
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+}
+
+/* === NAVBAR === */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.button {
+  background-color: white;
+  color: var(--color-primary);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.button:hover {
+  background-color: #ffe2b7;
+}
+
+.button-theme{
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.button-theme:hover {
+  background-color: var(--color-primary);
+  transform: scale(1.05);
+}
+
+/* === QUICK CART === */
+.quick-cart-desktop {
+  display: block;
+}
+
+.quick-cart-mobile {
+  display: none;
+  position: relative;
+}
+
+.cart-icon {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: white;
+  position: relative;
+}
+
+.cart-badge {
+  background: red;
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}
+
+/* Popup carrito móvil */
+.quick-cart-popup {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  width: 250px;
+  z-index: 99;
+  padding: 10px;
+}
+
+/* === MAIN === */
+.main {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* === FOOTER === */
+.layout-footer {
+  text-align: center;
+  padding: 1rem 2rem;
+  background-color: var(--color-primary);
+  color: white;
+  flex-shrink: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* === MODO OSCURO === */
+.layout.dark .layout-header {
+  background: linear-gradient(90deg, #222, #333);
+}
+
+.layout.dark .button {
+  background-color: #444;
+  color: #fff;
+}
+
+.layout.dark .button:hover {
+  background-color: #666;
+}
+
+/* === RESPONSIVE HEADER === */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 769px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-controls {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: white;
+    position: absolute;
+    top: 70px;
+    right: 10px;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    z-index: 98;
+  }
+
+  .layout.dark .header-controls {
+    background-color: #222;
+  }
+
+  .header-controls.open {
+    display: flex;
+  }
+
+  .quick-cart-desktop {
+    display: none;
+  }
+
+  .quick-cart-mobile {
+    display: block;
+  }
+}
+.button.active {
+  font-weight: bold;
+  border-bottom: 2px solid var(--primary-color);
+}
+

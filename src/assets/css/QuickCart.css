@@ -1,0 +1,294 @@
+/* =======================
+   QUICKCART UNIFICADO
+   ======================= */
+
+/* === Botón del carrito === */
+.cart-button-wrapper {
+    position: relative;
+    display: inline;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .cart-button {
+    /* background: var(--color-primary); */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  .cart-button:hover {
+    background: #ffb74d;
+    transform: scale(1.05);
+  }
+  
+  /* === Contador === */
+  .cart-count {
+    background-color: #ff704300;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s;
+    z-index: 10;
+    position: absolute;
+    top: -9px;
+    right: -1px;
+    /* background-color: #ff3b3b; */
+    /* color: #fff; */
+    font-size: 0.9rem;
+    /* font-weight: bold; */
+    padding: 2px 6px;
+    /* border-radius: 50%; */
+    /* border: 1px solid white; */
+    animation: pop 0.3s ease;
+  }
+  
+  .cart-count:hover {
+    transform: scale(1.1);
+    color: #43a047;
+  }
+  
+  .cart-count.dark {
+    background-color: #ff704300;
+  }
+  
+  /* === Tooltip (desktop) === */
+  
+.quick-cart {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  width: 220px;
+  max-height: 300px;
+  overflow-y: auto;
+  background-color: #fff;
+  color: #222;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  padding: 0.8rem;
+  z-index: 100;
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  /* position: absolute; */
+    top: -6px;
+    right: -10px;
+    /* background-color: #ff3b3b; */
+    /* color: #fff; */
+    font-size: 0.7rem;
+    /* font-weight: bold; */
+    padding: 2px 6px;
+    /* border-radius: 50%; */
+    border: 1px solid white;
+    animation: pop 0.3s ease;
+}
+
+  
+  .quick-cart.show {
+    opacity: 1;
+    pointer-events: auto;
+    /* width: max-content; */
+    width: auto;
+    transform: translateY(0);
+  }
+  
+  .quick-cart.dark {
+    background: #222;
+    border-color: #444;
+    color: #f2f2f2;
+  }
+  
+  .quick-cart ul {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem;
+  }
+  
+  /* === Ítem dentro del tooltip === */
+  .quick-cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.3rem;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .quick-cart.dark .quick-cart-item {
+    border-color: #333;
+  }
+  
+  .quick-cart-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  
+  .quick-cart-text {
+    flex: 1;
+    font-size: 0.8rem;
+  }
+  
+  .quick-cart-remove {
+    background: none;
+    border: none;
+    color: #ff5252;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  /* === Totales y acciones === */
+  .quick-cart-total {
+    font-weight: 700;
+    text-align: right;
+    margin: 0.5rem 0.8rem;
+  }
+  
+  .quick-cart-actions {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+  }
+  
+  .button-clear,
+  .button-buy,
+  .button-go {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    transition: background 0.3s;
+  }
+  
+  .button-clear {
+    background: #f44336;
+    color: white;
+  }
+  
+  .button-buy {
+    background: #43a047;
+    color: white;
+  }
+  
+  .button-go {
+    background: #1976d2;
+    color: white;
+  }
+  
+  .button-clear:hover {
+    background: #d32f2f;
+  }
+  
+  .button-buy:hover {
+    background: #2e7d32;
+  }
+  
+  .button-go:hover {
+    background: #1565c0;
+  }
+  
+  /* === Drawer (mobile) === */
+  .quick-cart-drawer {
+    position: fixed;
+    bottom: -100%;
+    /* left: 0; */
+    /* width: 100%; */
+    /* height: 80%; */
+    background: #fff;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+    transition: bottom 0.4s ease;
+    z-index: 50;
+    overflow-y: auto;
+  }
+  
+  .quick-cart-drawer.open {
+    bottom: 0;
+  }
+  
+  .quick-cart-drawer.dark {
+    background: #222;
+    color: #f2f2f2;
+  }
+  
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  .drawer-items {
+    padding: 1rem;
+  }
+  
+  .drawer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 0.6rem 0;
+  }
+  
+  .drawer-item-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  
+  .drawer-item-text {
+    flex: 1;
+    margin-left: 0.5rem;
+  }
+  
+  .drawer-item-remove {
+    background: none;
+    border: none;
+    color: #ff5252;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  .drawer-total {
+    font-weight: bold;
+    text-align: right;
+    margin: 1rem;
+  }
+  
+  .drawer-actions {
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 2rem;
+  }
+  
+  /* === Responsivo === */
+  @media (max-width: 768px) {
+    .quick-cart {
+      display: none; /* Solo drawer visible */
+    }
+  }
+  
+  @media (min-width: 769px) {
+    .quick-cart-drawer {
+      display: none; /* Solo tooltip visible */
+    }
+  }
+  
