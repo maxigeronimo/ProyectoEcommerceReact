@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";  // Importar los estilos de Toastify
 
 const Dashboard = () => {
   const [productos, setProductos] = useState([]);
@@ -14,7 +16,7 @@ const Dashboard = () => {
       const data = await res.json();
       setProductos(data);
     } catch (err) {
-      console.error(err);
+      toast.error("Error al obtener los productos.");
     }
   };
 
@@ -31,18 +33,20 @@ const Dashboard = () => {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
+        toast.success("Producto actualizado con éxito");
       } else {
         await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
+        toast.success("Producto agregado con éxito");
       }
       setForm({ title: "", description: "", price: "" });
       setEditingId(null);
       fetchProductos();
     } catch (err) {
-      console.error(err);
+      toast.error("Error al guardar el producto.");
     }
   };
 
@@ -57,8 +61,13 @@ const Dashboard = () => {
 
   const handleDelete = async (id) => {
     if (!window.confirm("¿Eliminar este producto?")) return;
-    await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-    fetchProductos();
+    try {
+      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      toast.success("Producto eliminado con éxito");
+      fetchProductos();
+    } catch (err) {
+      toast.error("Error al eliminar el producto.");
+    }
   };
 
   const handleLogout = () => {
@@ -130,6 +139,9 @@ const Dashboard = () => {
           ))}
         </tbody>
       </table>
+
+      {/* Notificaciones */}
+      <ToastContainer />
     </motion.div>
   );
 };

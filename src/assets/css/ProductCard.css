@@ -81,6 +81,7 @@
   color: #555;
   min-height: 48px;
   margin-bottom: 0.5rem;
+  display: none;
 }
 
 .product-price {
@@ -181,4 +182,33 @@
     padding: 0.5rem 0.8rem;
     font-size: 0.9rem;
   }
+}
+
+/* === BUTTON ADD TO CART === */
+.button-add {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #ff7f50;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.button-add:hover {
+  background-color: #ff9065;
+}
+
+.button-add svg {
+  margin-right: 8px; /* Espacio entre el ícono y el texto */
+}
+
+/* === TOASTIFY === */
+.Toastify__toast--success {
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
 }

@@ -14,10 +14,8 @@
 
 /* === GRID === */
 .product-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.5rem;
-  justify-content: center;
+  /* Usamos Bootstrap Grid ahora, pero podemos personalizar el diseño */
+  display: block;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -103,22 +101,70 @@
 }
 
 /* === RESPONSIVE === */
+
+/* Pantallas pequeñas y móviles */
 @media (max-width: 768px) {
   .section-title {
     font-size: 1.5rem;
   }
 
   .product-list {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    /* Aquí ya no necesitamos grid-template, la grilla la maneja Bootstrap */
+    display: block;
   }
 }
 
+/* Pantallas muy pequeñas (móviles pequeños) */
 @media (max-width: 480px) {
   .product-list {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    display: block; /* Hacemos que la lista ocupe el 100% */
   }
 
   .section-title {
     font-size: 1.3rem;
   }
+}
+
+
+/* === TOASTIFY === */
+.Toastify__toast--success {
+  background-color: #4caf50;
+  color: white;
+  font-weight: bold;
+}
+
+/* Barra de Búsqueda */
+.search-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Contenedor de Paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.page-btn {
+  padding: 10px;
+  margin: 0 5px;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f8f8f8;
+}
+
+.page-btn:hover {
+  background-color: #f1f1f1;
+}
+
+.page-btn.active {
+  font-weight: bold;
+  background-color: #4CAF50;
+  color: white;
 }

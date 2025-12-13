@@ -1,11 +1,25 @@
 // src/components/Layout.jsx
 import React from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import "../assets/css/Layout.css";
 
-const Layout = ({ children, toggleTheme, theme, cartCount = 0 }) => {
+// Contextos
+import { useCart } from "../contexts/CartContext";
+import { useAuth } from "../contexts/AuthContext";
+
+const Layout = ({ children, toggleTheme, theme }) => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { cart } = useCart();
+  const { isAuthenticated, logout } = useAuth();
+
+  const cartCount = cart.length;
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
     <div className={`layout ${theme}`}>
@@ -24,20 +38,37 @@ const Layout = ({ children, toggleTheme, theme, cartCount = 0 }) => {
               Productos
             </NavLink>
 
+            {/* CARRITO (solo accesible si hay sesión) */}
             <NavLink
-              to="/cart"
+              to={isAuthenticated ? "/cart" : "/login"}
               className={({ isActive }) => `button ${isActive ? "active" : ""}`}
             >
               Carrito ({cartCount})
             </NavLink>
 
+            {/* DASHBOARD (solo con sesión) */}
             <NavLink
-              to="/dashboard"
+              to={isAuthenticated ? "/dashboard" : "/login"}
               className={({ isActive }) => `button ${isActive ? "active" : ""}`}
             >
               Dashboard
             </NavLink>
 
+            {/* BOTÓN LOGIN / LOGOUT */}
+            {!isAuthenticated ? (
+              <button
+                className="button"
+                onClick={() => navigate("/login")}
+              >
+                Iniciar sesión
+              </button>
+            ) : (
+              <button className="button" onClick={handleLogout}>
+                Cerrar sesión
+              </button>
+            )}
+
+            {/* CAMBIO DE TEMA */}
             <button
               className="button-theme"
               onClick={toggleTheme}
@@ -72,3 +103,4 @@ const Layout = ({ children, toggleTheme, theme, cartCount = 0 }) => {
 };
 
 export default Layout;
+
